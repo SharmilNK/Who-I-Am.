@@ -249,6 +249,17 @@
             text-transform: uppercase;
         }
 
+        h3.item-title { font-size: 1.3em; color: #00ffff; }
+        .section p.hook { text-align: left; }
+        .section p.item-meta { color: #808080; margin-bottom: 12px; }
+        details summary { cursor: pointer; color: #00ffff; padding: 6px 0; }
+        details dl { background: #0a0a0a; border-left: 2px solid #00ffff; padding: 20px; margin-top: 8px; }
+        details dt { color: #00ffff; font-size: 0.85em; text-transform: uppercase; letter-spacing: 1px; }
+        details dd { margin-bottom: 14px; font-weight: 300; }
+        details dd:last-child { margin-bottom: 0; }
+        .section p.tools { color: #808080; font-size: 0.85em; margin-top: 10px; text-align: left; }
+        .project-links a { color: #00ffff; margin-right: 18px; }
+
         @media (max-width: 768px) {
             h1 {
                 font-size: 2.2em;
@@ -345,100 +356,262 @@
 
         <div class="section">
             <h2>AI Innovation Projects</h2>
-            <p style="margin-bottom: 20px;">Expanding my technical horizons at Duke University where I'm learning to apply AI to real-world business challenges:</p>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>AI Articulation Daily Digest</h3>
-                    <p>Built an end-to-end agentic pipeline that crawls 31 AI/ML sources, synthesises them into consultant-ready talking points, mock conversations, and governance frameworks using Claude, and delivers a formatted Word document via automated email — running fully serverless on GitHub Actions for under $1/month.</p>
-                    <p>Designed and implemented a multi-layer LLM stack (a16z framework) with prompt caching, cost-optimised model routing (Haiku for daily content, Sonnet for reference sections), weekly cache persistence, and a RAG-ready architecture extensible to a conversational chatbot with vector retrieval.</p>
-                    <p>Tools : Claude (Haiku + Sonnet), Anthropic API, prompt caching, model routing, RAG / vector retrieval, GitHub Actions (serverless CI/CD), web crawling / scraping, python-docx, SMTP email automation, Python</p>
-                </div>
-                <div class="skill-category">
-                    <h3>TidyUp</h3>
-                    <p>Architected a multi-agent, ReAct-orchestrated detection system (intent detection + dynamic tool selection) on a stateless FastAPI + Redis-queue backend designed for horizontal scaling across concurrent household sessions.</p>
-                    <p>Tools : Multi-agent orchestration, ReAct (reasoning + acting) framework, intent detection, dynamic tool selection, FastAPI + Uvicorn, Redis queue, stateless horizontal scaling, Python</p>
-                </div>
-                <div class="skill-category">
-                    <h3>Blog</h3>
-                    <p>Designed an LLM-powered content-generation pipeline (Claude Code skill) that turns a 3–6 line brief into a fully structured, validated article — prose, diagram, and tiered quiz — auto-committed and deployed to a live Astro site.</p>
-                    <p>Tools : Claude Code (custom skill), Anthropic API, Astro, automated content validation, diagram generation, Git-based auto-commit &amp; deploy, JavaScript, Python</p>
-                    <a href="https://www.orivale.com/" target="_blank">Live Site</a>
-                </div>
-                <div class="skill-category">
-                    <h3>Research Assistant </h3>
-                    <p>Duke Trust Lab × OpenAI Deep Tech Initiative </p>
-                    <p>A multi-agent collaboration platform that transforms research meeting transcripts (pasted text, uploaded audio/video, or live recordings) into structured action plans with goals, decisions, next steps, assumptions, perspectives, flagged gaps, and glossary terms. Implemented secure Google OAuth login, role-based project permissions (admin/editor/viewer), persisted task status and notes, normalized + JSON plan storage in Supabase, and invite-link onboarding so collaborators can join projects and work in a shared planning workflow.</p>
-                    <p>Tools : OpenAI Whisper + GPT-based agent pipeline (Python), FastAPI + Uvicorn, Supabase (Postgres, Auth, RLS, SQL migrations), React + Vite, Supabase JS, React Router, Pydantic, Tailwind CSS, Python, JavaScript</p>
-                </div>
-                 <div class="skill-category">
-                    <h3>Gesture Globe Trotter</h3>
-                    <p>A gesture-controlled 3D globe interface for interactive travel planning</p>
-                    <p>The project enables users to navigate a virtual globe and select travel destinations entirely through hand gestures captured via webcam. An Agent then plans the trip through API integrations.</p>
-                     <p> Tools : Webcam-based hand tracking / gesture recognition, 3D globe interface, Trip-planning API integrations</p>
-                </div>
-                <div class="skill-category">
-                    <h3>Evaluation and Observability </h3>
-                    <p>Capstone Project</p>
-                    <p>RAG evaluation system built to assess the AI maturity of 5 telecom companies against a structured KPI framework. The system crawls company websites, scores each KPI using an LLM-based pipeline, and produces calibrated confidence scores.</p>
-                    <p>Tools : LangGraph, ChromaDB, sentence-transformers, BM25 + dense hybrid retrieval, OpenAI API, MLflow, Langfuse, Python, YAML</p>
-                </div>
-                <!--
-                 <div class="skill-category">
-                    <h3>Tidy Up</h3>
-                    <p>A gamified household accountability app where players photograph messy areas of their home and the app automatically identifies misplaced objects, determines who is responsible, and sends a personalized push notification for cleaning up. </p>
-                    <p>Tools : MobileNetV3-Large, CLIP, Claude API, Firebase Cloud Messaging, FastAPI + Uvicorn, SQLAlchemy + PostgreSQL, Render</p>
-                    <a href="https://tidyup-zp3v.onrender.com" target="_blank">WebApp</a>
-                </div>
-                -->
-                <div class="skill-category">
-                    <h3>Alternative Data Analytics for NYC Hospitalization Forecasting</h3>
-                    <p>Leveraged environmental indicators (air pollution, weather patterns and seasonality) as unconventional data sources to predict hospitalizations for respiratory distress 3 days ahead, building a time-stratified regression model with lagged pollution and weather features.</p>
-                    <p>Tool : Gradient Boosting Regressor, Random Forest, Lasso, Ridge Regression, OpenAQ, EPA, NOAA, NYC DOHMH, pandas, scikit-learn, matplotlib, Python</p>
-                </div>
-                <div class="skill-category">
-                    <h3>Nomad</h3>
-                    <p>Duke AI Hackathon 2025 : Winner Robotics Track</p>
-                    <p>An AI voice-activated road trip companion built on a Raspberry Pi. A background thread continuously fetches images from the Pi's camera and uses GPT-4o Vision to detect location signs, landmarks, and points of interest, storing observations as vector embeddings in a persistent ChromaDB memory store. A foreground voice loop listens for the wake word "Nomad," transcribes the user's question, retrieves relevant memories via semantic search, and generates a conversational travel guide response with GPT-4o-mini. Responses are synthesized to audio via TTS and played back through the Pi</p>
-                    <p>Tools : OpenAI GPT-4o, OpenAI GPT-4o-mini, OpenAI TTS, ChromaDB, sentence-transformers, SpeechRecognition + Google Speech API, YOLOv8 / ultralytics, EasyOCR, Raspberry Pi</p>
-                    <a href="https://devpost.com/software/nomad-tu59q1" target="_blank">DevPost Link</a>
-                    <a href="https://ai.invideo.io/workspace/72d502cf-afed-45d6-bc75-95cb6f20b1b6/v40-copilot/1bfe76a3-000e-429f-b97f-054b74027a83" target="_blank">Video Introduction</a>
-                </div>
-                <div class="skill-category">
-                    <h3>Explainability-Guided Model Routing</h3>
-                    <p>An XAI-driven system that analyzes images, interprets and predicts input difficulty to route it to the most efficient model capable of handling while reducing compute and energy use.</p>
-                    <p>Tools : Explainable AI (XAI) techniques (SHAP / saliency-based signals), Multi-model routing architecture (small vs. large models), Python</p>
-                    <a href="https://sharmilnk.github.io/Reduce-Compute-and-Latency-using-XAI" target="_blank">Demo</a>
-                </div>
-                <div class="skill-category">
-                    <h3>Weather Pattern Modeling</h3>
-                    <p>Developed time series models to predict hourly temperature at RDU airport, applying machine learning techniques to climate data for accurate predictive analytics and pattern recognition.</p>
-                    <p>Tools : Meteostat API, Random Forest Regressor, Linear, Ridge, and Lasso Regression, f-regression feature selection, scikit-learn, pandas, matplotlib, Jupyter Notebook, Python</p>
-                </div>
-                <div class="skill-category">
-                    <h3>Kaggle Competition — Philharmonia Orchestra</h3>
-                    <p>A full ML pipeline built for a Kaggle competition predicting which past patrons are most likely to purchase a 2014–15 Philharmonia Orchestra season subscription. The pipeline covers data cleaning, zipcode demographic enrichment, subscription and ticket purchase feature engineering, and an ensemble model evaluated through 5-fold stratified cross-validation achieving strong AUROC performance.</p>
-                    <p>Tools : LightGBM, Ridge Regression, pandas, NumPy, scikit-learn, Python</p>
-                </div>
-                
-                <div class="skill-category">
-                    <h3>StudyLens</h3>
-                    <p>An AI-powered lecture review platform that consolidates slides, transcripts, and lecture notes into structured summaries with RAG-based Q&A. The project benchmarked 8 summarization architectures across 10 lecture topics, with Qwen2.5-7B outperforming all encoder-decoder models. A QLoRA fine-tuned version was also trained on lecture-specific data with only 0.13% of parameters updated.</p>
-                    <p>Tools : Qwen2.5-7B, QLoRA, BART-CNN, Long-T5, BART-SAMSum, LED-arXiv, Claude API / Anthropic, HuggingFace Transformers, PEFT, ROUGE-L, BERTScore, NLI factual consistency, TF-IDF, Google Colab, Python</p>
-                </div>
-                
-                <div class="skill-category">
-                    <h3>ClickLens</h3>
-                    <p>A computer vision tool that predicts which YouTube thumbnail will generate the most clicks. Users upload 2–4 candidate thumbnails and receive ranked predictions with Grad-CAM explainability heatmaps highlighting which visual regions drive click-through rate. A kNN recommender using EfficientNet-B0 embeddings was also built for similarity-based thumbnail suggestions.</p>
-                    <p>Tools : EfficientNet-B0, XGBoost, Grad-CAM, sklearn NearestNeighbors, YouTube Data API v3, FastAPI + Uvicorn, React + Vite, Render, Python</p>
-                    <a href="https://clicklens-6x9m.onrender.com" target="_blank">Demo</a>
-                </div>
-                <div class="skill-category">
-                    <h3>Data Storytelling</h3>
-                    <p>Disaster-Aid-Gaps</p>
-                    <p>Conducted comprehensive analysis of disaster aid funding gaps spanning the past decade, transforming complex datasets into compelling narratives.</p>
-                    <a href="https://sharmilnk.github.io/Disaster-Aid-Gaps" target="_blank">Overview</a>
-                </div>
-            </div>
+            <p style="margin-bottom: 30px;">Each project starts with a person and a problem. Open one to see the choices I made, what I set aside and what I learned.</p>
+
+            <article class="project-item">
+                <h3 class="item-title">Aira: a shared understanding after research meetings</h3>
+                <p class="item-meta">Duke Trust Lab &times; OpenAI Deep Tech Initiative | Team project</p>
+                <p class="hook">Researchers from different fields can leave the same meeting with different ideas of what was decided. Aira gives them one plan they can read, correct and build on.</p>
+                <details>
+                    <summary>How the decisions were made</summary>
+                    <dl>
+                        <dt>Who it is for</dt><dd>Interdisciplinary research teams whose members use different vocabularies and standards of evidence.</dd>
+                        <dt>Their problem</dt><dd>AI research assistants mostly help one person read, write or code. They do little to help a team reason together.</dd>
+                        <dt>How the need surfaced</dt><dd>We piloted Aira with 17 researchers under IRB approval, with surveys before and after. They rated it 4.5/5.</dd>
+                        <dt>Why this approach</dt><dd>A summary tells you what was said. A team also needs decisions, assumptions, missing voices and shared terms, so the output is an editable plan. One agent sets the context, then three specialists work in parallel.</dd>
+                        <dt>What was set aside</dt><dd>Automatic overwriting of plans. Follow-up meetings produce suggested changes that people approve or reject.</dd>
+                        <dt>How it was built up</dt><dd>Plan from one meeting first. Updates across meetings came next, after users asked to build on earlier plans.</dd>
+                        <dt>What I learned</dt><dd>A single meeting is not the unit of collaboration. People need the plan to carry forward, and to stay in control of what changes.</dd>
+                    </dl>
+                    <p class="tools">Built with: OpenAI Whisper and GPT-4o agents, FastAPI, Supabase, React</p>
+                </details>
+                <p class="project-links"><a href="https://researchwithaira.com" target="_blank" rel="noopener">Live app</a> <a href="https://arxiv.org/abs/2607.12736" target="_blank" rel="noopener">Research paper</a> <a href="https://github.com/SharmilNK/Aira-Docs" target="_blank" rel="noopener">Overview</a></p>
+            </article>
+
+            <article class="project-item">
+                <h3 class="item-title">Catching weak evidence before it reaches a client</h3>
+                <p class="item-meta">Vitelis | Capstone and internship | LLM evaluation and observability</p>
+                <p class="hook">A development team needed to spot weak sources and unsupported answers before reports reached their telecom customers.</p>
+                <details>
+                    <summary>How the decisions were made</summary>
+                    <dl>
+                        <dt>Who it is for</dt><dd>An internal development team of up to 8 people, serving 5 telecom clients.</dd>
+                        <dt>Their problem</dt><dd>Reports score each company&rsquo;s AI maturity from web evidence. An answer can sound confident while resting on thin or poor sources.</dd>
+                        <dt>Why this approach</dt><dd>Checks sit at the source and retrieval stages, where problems start. Deterministic checks and automated scoring run first, so people review only the exceptions.</dd>
+                        <dt>What was set aside</dt><dd>Reviewing every answer by hand, and trusting a single model score.</dd>
+                        <dt>How it was built up</dt><dd>Source tiering and corroboration, then retrieval scoring and tracing so developers can pinpoint where retrieval failed.</dd>
+                        <dt>What I learned</dt><dd>Reviewers need to see why a score is low, such as too little evidence or no citation, to know what to fix. In developer testing, review time fell from 30 to 10&ndash;12 minutes per report.</dd>
+                    </dl>
+                    <p class="tools">Built with: LangGraph, ChromaDB, OpenAI API, MLflow, Langfuse, Streamlit, Python</p>
+                </details>
+                <p class="project-links"><a href="https://github.com/SharmilNK/LLM-Evaluation-Docs" target="_blank" rel="noopener">Overview</a></p>
+            </article>
+
+            <article class="project-item">
+                <h3 class="item-title">TidyUp: fewer household arguments about mess</h3>
+                <p class="item-meta">Gamified household accountability app</p>
+                <p class="hook">Spotting a mess is only the start. The person responsible has to hear about it in a way that makes them want to act, and a false accusation loses their trust.</p>
+                <details>
+                    <summary>How the decisions were made</summary>
+                    <dl>
+                        <dt>Who it is for</dt><dd>People who share a home.</dd>
+                        <dt>Their problem</dt><dd>Three problems in one: detect what is out of place, tell the right person well, and give them a reason to fix it.</dd>
+                        <dt>Why this approach</dt><dd>An alert fires only when two signals agree: the object is recognised and the scene differs from its clean reference photo. A false alarm does more harm than a missed item.</dd>
+                        <dt>What was set aside</dt><dd>Alerting on either signal alone. It catches more, but also accuses more often.</dd>
+                        <dt>How it was built up</dt><dd>A majority-class baseline, then logistic regression, then a fine-tuned MobileNetV3, tested on my own home photos as well as public images. Object detection (YOLOv8, DETR) is the next step, to show where the item is.</dd>
+                        <dt>What I learned</dt><dd>The simpler model scored slightly higher than the fine-tuned one at about 200 images per class (50.6% vs 49.3% F1 on the public test set). I deployed the fine-tuned model for its single end-to-end pipeline, knowing it needs more data. Consent and data deletion were designed in, because cameras at home are personal.</dd>
+                    </dl>
+                    <p class="tools">Built with: MobileNetV3, CLIP, Claude API, FastAPI, React, Firebase, Render</p>
+                </details>
+                <p class="project-links"><a href="https://tidyup-zp3v.onrender.com" target="_blank" rel="noopener">Live app</a></p>
+            </article>
+
+            <article class="project-item">
+                <h3 class="item-title">AI Articulation: walking into client conversations prepared</h3>
+                <p class="item-meta">Daily AI coach for consultants</p>
+                <p class="hook">Consultants are expected to have a view on AI every day, and the source material is scattered across dozens of sites.</p>
+                <details>
+                    <summary>How the decisions were made</summary>
+                    <dl>
+                        <dt>Who it is for</dt><dd>Consultants who need to discuss AI with both executives and data scientists.</dd>
+                        <dt>Their problem</dt><dd>Reading the news is not the same as being able to talk about it.</dd>
+                        <dt>Why this approach</dt><dd>The output is what you would say: talking points, plain explanations and two mock conversations, delivered by email as a Word document.</dd>
+                        <dt>What was set aside</dt><dd>Using the larger model for everything. Daily sections use a smaller model; slower-changing reference sections use a stronger one and are reused for the week.</dd>
+                        <dt>How it was built up</dt><dd>Crawl, synthesise, format, send, on a daily GitHub Actions schedule. It runs for under $1 a month.</dd>
+                        <dt>What I learned</dt><dd>Match the model to how often the content changes. Plain HTTP calls also proved more dependable than the SDK on the hosted runners.</dd>
+                    </dl>
+                    <p class="tools">Built with: Claude (Haiku and Sonnet), GitHub Actions, BeautifulSoup, python-docx, Python</p>
+                </details>
+                <p class="project-links"><a href="https://github.com/SharmilNK/AI-Articulation" target="_blank" rel="noopener">Code</a></p>
+            </article>
+
+            <article class="project-item">
+                <h3 class="item-title">Orivale: AI concepts people remember</h3>
+                <p class="item-meta">Blog and story-writing pipeline</p>
+                <p class="hook">Technical explanations are easy to forget. A story with characters and conflict gives the reader a picture to hold on to.</p>
+                <details>
+                    <summary>How the decisions were made</summary>
+                    <dl>
+                        <dt>Who it is for</dt><dd>Practitioners refreshing concepts, and non-technical readers who want to follow along.</dd>
+                        <dt>Their problem</dt><dd>Accurate writing can still read like documentation.</dd>
+                        <dt>Why this approach</dt><dd>A 3 to 6 line brief becomes a story, diagram and three-level quiz, so effort goes into the idea rather than the publishing steps.</dd>
+                        <dt>What was set aside</dt><dd>Free-form prose, auto-generated character avatars, automatic email on every publish, and extra tool servers for steps a simple script can do.</dd>
+                        <dt>How it was built up</dt><dd>Manual writing first, then an automated skill with validation checks and auto-deploy. The newsletter stays manual, so I choose what readers receive.</dd>
+                        <dt>What I learned</dt><dd>My edits to machine drafts were the clearest signal of the voice I wanted. I turned them into written rules, including a length check after a first draft came in at about half the target.</dd>
+                    </dl>
+                    <p class="tools">Built with: Claude Code skill, Astro, Mermaid, Vercel</p>
+                </details>
+                <p class="project-links"><a href="https://www.orivale.com/" target="_blank" rel="noopener">Live site</a></p>
+            </article>
+
+            <article class="project-item">
+                <h3 class="item-title">Nomad: a road trip companion that remembers the drive</h3>
+                <p class="item-meta">Duke AI Hackathon 2025, Robotics Track winner | Team project</p>
+                <p class="hook">Travellers pass signs and landmarks they are curious about but cannot safely stop to look up.</p>
+                <details>
+                    <summary>How the decisions were made</summary>
+                    <dl>
+                        <dt>Who it is for</dt><dd>People on a road trip, especially the driver, whose hands and eyes are busy.</dd>
+                        <dt>Their problem</dt><dd>A question often comes minutes after the sight has passed.</dd>
+                        <dt>Why this approach</dt><dd>Voice in and voice out keeps it hands-free. The camera watches in the background and stores what it sees, so Nomad can answer about places already behind you.</dd>
+                        <dt>How it was built up</dt><dd>A Raspberry Pi with camera and speaker, plus a single-image version that can be tried without the hardware.</dd>
+                        <dt>What I learned</dt><dd>Watching and listening have to run separately, so the companion can answer while it keeps observing. Memory is what turns image recognition into a companion.</dd>
+                    </dl>
+                    <p class="tools">Built with: GPT-4o Vision, ChromaDB, speech recognition, YOLOv8, Raspberry Pi</p>
+                </details>
+                <p class="project-links"><a href="https://devpost.com/software/nomad-tu59q1" target="_blank" rel="noopener">DevPost</a> <a href="https://ai.invideo.io/workspace/72d502cf-afed-45d6-bc75-95cb6f20b1b6/v40-copilot/1bfe76a3-000e-429f-b97f-054b74027a83" target="_blank" rel="noopener">Video</a> <a href="https://github.com/SharmilNK/Nomad" target="_blank" rel="noopener">Code</a></p>
+            </article>
+
+            <article class="project-item">
+                <h3 class="item-title">Giving hospitals warning before a surge</h3>
+                <p class="item-meta">Forecasting respiratory hospitalizations in New York City</p>
+                <p class="hook">When pollution spikes or the weather turns, emergency rooms fill. Planners need notice days ahead to staff and stock.</p>
+                <details>
+                    <summary>How the decisions were made</summary>
+                    <dl>
+                        <dt>Who it is for</dt><dd>Hospital and public health planners.</dd>
+                        <dt>Their problem</dt><dd>Patient surges are hard to predict, and reacting late strains the emergency room.</dd>
+                        <dt>Why this approach</dt><dd>Open air quality and weather data change before admissions do, so they can signal demand about 3 days ahead.</dd>
+                        <dt>What was set aside</dt><dd>Random Forest, Lasso and Ridge models, which Gradient Boosting outperformed.</dd>
+                        <dt>How it was built up</dt><dd>Lagged pollution and weather features, a model comparison, then a web app where you pick a date and borough and see a risk level and expected admissions.</dd>
+                        <dt>What I learned</dt><dd>A count alone is hard to act on, so the app adds a risk level and the historical average. The model comparison reached R&sup2; 0.906 (about &plusmn;60 patients); the web app version scores lower, about 0.75, and both need validation with planners.</dd>
+                    </dl>
+                    <p class="tools">Built with: Gradient Boosting, scikit-learn, pandas, Flask, EPA, NOAA and NYC open data</p>
+                </details>
+                <p class="project-links"><a href="https://github.com/SharmilNK/From-Air-to-Care" target="_blank" rel="noopener">Code</a></p>
+            </article>
+
+            <article class="project-item">
+                <h3 class="item-title">Spending compute only where an image needs it</h3>
+                <p class="item-meta">Explainability-guided model routing</p>
+                <p class="hook">Sending every image to the largest model makes people wait and pay for power that easy cases do not need.</p>
+                <details>
+                    <summary>How the decisions were made</summary>
+                    <dl>
+                        <dt>Who it is for</dt><dd>Teams running image classification who care about speed and cost.</dd>
+                        <dt>Their problem</dt><dd>Inputs differ in difficulty, but are often treated the same.</dd>
+                        <dt>Why this approach</dt><dd>A small probe model reads signals such as how scattered its attention is, then picks one of four model sizes. SHAP shows why, so the choice can be checked.</dd>
+                        <dt>What was set aside</dt><dd>Always using the heaviest model, which served as the baseline.</dd>
+                        <dt>What I learned</dt><dd>Attention entropy was the strongest routing signal. The project summary reports 86.7% routing accuracy, with an estimated 73% lower latency and 87% less compute than always using the largest model.</dd>
+                    </dl>
+                    <p class="tools">Built with: Grad-CAM, SHAP, Gradient Boosting, PyTorch, Streamlit</p>
+                </details>
+                <p class="project-links"><a href="https://sharmilnk.github.io/Reduce-Compute-and-Latency-using-XAI" target="_blank" rel="noopener">Summary</a> <a href="https://github.com/SharmilNK/Reduce-Compute-Using-XAI" target="_blank" rel="noopener">Code</a></p>
+            </article>
+
+            <article class="project-item">
+                <h3 class="item-title">StudyLens: one place to review a lecture</h3>
+                <p class="item-meta">Lecture summaries with question answering | Course project</p>
+                <p class="hook">Before an exam, a student&rsquo;s material is split across slides, transcripts and notes.</p>
+                <details>
+                    <summary>How the decisions were made</summary>
+                    <dl>
+                        <dt>Who it is for</dt><dd>Students reviewing lectures.</dd>
+                        <dt>Their problem</dt><dd>They need a short, connected summary and a way to ask follow-up questions.</dd>
+                        <dt>Why this approach</dt><dd>I compared approaches on 10 lecture topics instead of assuming the best one. Qwen2.5-7B led on overlap and semantic similarity.</dd>
+                        <dt>What was set aside</dt><dd>Encoder-decoder models such as BART and LED, likely hurt by splitting lectures into small chunks. Very long summaries, which added filler.</dd>
+                        <dt>How it was built up</dt><dd>Simple baselines, then five neural models and a fine-tuned version, then tests of summary length.</dd>
+                        <dt>What I learned</dt><dd>Longer was not better. Fine-tuning on 8 lectures barely changed the scores, so more training data matters before more tuning.</dd>
+                    </dl>
+                    <p class="tools">Built with: Qwen2.5-7B, QLoRA, BART, Long-T5, LED, ROUGE-L, BERTScore</p>
+                </details>
+                <p class="project-links"><a href="https://github.com/SharmilNK/StudyLens" target="_blank" rel="noopener">Code</a></p>
+            </article>
+
+            <article class="project-item">
+                <h3 class="item-title">ClickLens: choosing a thumbnail before publishing</h3>
+                <p class="item-meta">Team of three | I owned the application</p>
+                <p class="hook">Creators often pick thumbnails by instinct and learn the result only after the video is live.</p>
+                <details>
+                    <summary>How the decisions were made</summary>
+                    <dl>
+                        <dt>Who it is for</dt><dd>Small and mid-size YouTube creators, social media managers and marketing teams.</dd>
+                        <dt>Their problem</dt><dd>They want to compare options and understand why one might win.</dd>
+                        <dt>Why this approach</dt><dd>Upload 2 to 4 thumbnails, get a ranking, and see a heatmap of what drove it. A ranking without a reason is hard to trust or learn from.</dd>
+                        <dt>How it was built up</dt><dd>Written requirements and a day-by-day plan first. A baseline, a feature-based model and a deep model, then the upload-and-compare app.</dd>
+                        <dt>What I learned</dt><dd>Views depend heavily on channel size and video age, so the target had to adjust for both to say anything about the thumbnail.</dd>
+                    </dl>
+                    <p class="tools">Built with: EfficientNet-B0, XGBoost, Grad-CAM, FastAPI, React, Render</p>
+                </details>
+                <p class="project-links"><a href="https://clicklens-6x9m.onrender.com" target="_blank" rel="noopener">Demo</a></p>
+            </article>
+
+            <article class="project-item">
+                <h3 class="item-title">Gesture Globe Trotter: planning a trip by pointing at the world</h3>
+                <p class="item-meta">Team project</p>
+                <p class="hook">Choosing a destination can feel like filling in forms. We let people explore a globe with their hands and hand the planning to an agent.</p>
+                <details>
+                    <summary>How the decisions were made</summary>
+                    <dl>
+                        <dt>Who it is for</dt><dd>Travellers exploring where to go.</dd>
+                        <dt>Why this approach</dt><dd>Hand gestures through an ordinary webcam make browsing playful and need no extra hardware.</dd>
+                        <dt>How it was built up</dt><dd>Gesture control of a 3D globe, then agent-driven trip planning through APIs, comparing classical computer vision with deep learning.</dd>
+                    </dl>
+                    <p class="tools">Built with: Webcam hand tracking, 3D globe, trip-planning APIs</p>
+                </details>
+                <p class="project-links"><a href="https://github.com/SharmilNK/Gesture-Globe-Trotter" target="_blank" rel="noopener">Code</a></p>
+            </article>
+
+            <article class="project-item">
+                <h3 class="item-title">Which patrons are likely to subscribe again?</h3>
+                <p class="item-meta">Kaggle competition: Philharmonia Orchestra</p>
+                <p class="hook">An orchestra with limited outreach effort needs to know which past patrons to contact first.</p>
+                <details>
+                    <summary>How the decisions were made</summary>
+                    <dl>
+                        <dt>Who it is for</dt><dd>An orchestra&rsquo;s marketing team.</dd>
+                        <dt>Their problem</dt><dd>Purchase history, ticketing and location data sit in separate files.</dd>
+                        <dt>Why this approach</dt><dd>Ranking patrons by likelihood lets a team start at the top of the list.</dd>
+                        <dt>How it was built up</dt><dd>Cleaning, neighbourhood demographics, purchase history features, then a LightGBM and Ridge ensemble with 5-fold cross-validation.</dd>
+                    </dl>
+                    <p class="tools">Built with: LightGBM, Ridge Regression, pandas, scikit-learn</p>
+                </details>
+                <p class="project-links"><a href="https://github.com/SharmilNK/Kaggle-Competition-Philharmonia-Orchestra" target="_blank" rel="noopener">Code</a></p>
+            </article>
+
+            <article class="project-item">
+                <h3 class="item-title">Forecasting the temperature at RDU airport</h3>
+                <p class="item-meta">Hourly time-series forecasting</p>
+                <p class="hook">People planning around the weather need an hour-by-hour view.</p>
+                <details>
+                    <summary>How the decisions were made</summary>
+                    <dl>
+                        <dt>Who it is for</dt><dd>Anyone planning outdoor or airport activity.</dd>
+                        <dt>Why this approach</dt><dd>Random Forest captured interactions that linear models missed.</dd>
+                        <dt>What was set aside</dt><dd>Linear, Ridge and Lasso regression. Sparse fields such as snow and sunshine duration.</dd>
+                        <dt>What I learned</dt><dd>Recent temperature matters most: lag features gave R&sup2; of about 0.92, while rolling averages alone gave about 0.25. The catch is that sudden weather changes are harder to foresee.</dd>
+                    </dl>
+                    <p class="tools">Built with: Meteostat API, scikit-learn, pandas, matplotlib</p>
+                </details>
+                <p class="project-links"><a href="https://github.com/SharmilNK/Predict-RDU-Weather" target="_blank" rel="noopener">Code</a></p>
+            </article>
+
+            <article class="project-item">
+                <h3 class="item-title">Disaster Aid Gaps: who gets help, and who is left waiting</h3>
+                <p class="item-meta">Data storytelling</p>
+                <p class="hook">Some crises draw attention and funding while others are neglected. A table of numbers rarely makes people notice.</p>
+                <details>
+                    <summary>How the decisions were made</summary>
+                    <dl>
+                        <dt>Who it is for</dt><dd>Readers who want to understand humanitarian funding without reading raw reports.</dd>
+                        <dt>Why this approach</dt><dd>A scrolling story with comparisons shows the gap between need and aid more clearly than a dashboard of figures.</dd>
+                        <dt>How it was built up</dt><dd>Analysis of 19 major crises from 2014 to 2024, then charts and narrative on a public site.</dd>
+                        <dt>What I learned</dt><dd>Say what the data cannot prove. This is a hand-picked sample, so its patterns are illustrative, not definitive.</dd>
+                    </dl>
+                    <p class="tools">Built with: Python, HTML, CSS, GitHub Pages</p>
+                </details>
+                <p class="project-links"><a href="https://sharmilnk.github.io/Disaster-Aid-Gaps" target="_blank" rel="noopener">Read the story</a></p>
+            </article>
         </div>
 
         <div class="section">
